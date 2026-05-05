@@ -1,0 +1,4 @@
+python-dotenv
+twilio
+flask
+cryptography

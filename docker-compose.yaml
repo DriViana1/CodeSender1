@@ -1,0 +1,19 @@
+services:
+  code-sender:
+    build:
+      context: .
+      network: host
+      dockerfile: Dockerfile
+    image: code-sender:latest
+    container_name: code-sender
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    networks:
+      - appnet
+    env_file:
+      - .env
+
+networks:
+  appnet:
+    driver: bridge
